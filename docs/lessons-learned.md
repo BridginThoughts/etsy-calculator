@@ -73,6 +73,28 @@ The approved behaviour retains the previous calculation, labels it as outdated, 
 
 Data freshness and preservation are separate concerns. The interface can warn that a result is stale without removing information the user may still need.
 
+## Runtime requirement was broader than dependency support
+
+### Context or initial implementation
+
+The approved F-00 instruction declared Node support as `>=24`.
+
+### Review finding
+
+During handoff, Codex reported that jsdom 30.0.1 does not support every Node 24 release. The approved range therefore allowed unsupported environments.
+
+### Correction
+
+The requirement in `package.json`, `package-lock.json`, and `README.md` was changed to `^24.15.0 || >=26.0.0`.
+
+### Evidence
+
+Lint, tests, production build, and dependency validation passed after the correction. Both manifests were also confirmed to contain the same engine requirement.
+
+### Learning
+
+Agent handoffs should report compatibility limitations even when the implementation follows an approved instruction. Requirements themselves may require correction during human review.
+
 ## Entry template
 
 Use this structure for future entries:
