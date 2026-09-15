@@ -1,0 +1,97 @@
+# Lessons learned
+
+## Document status
+
+This is a living record. It currently covers the requirements and UI-definition phase; implementation has not started.
+
+Entries should document genuine decisions, mistakes, reviews, and corrections. They should not be invented for portfolio effect.
+
+## 1. A visual reference is not a calculation specification
+
+### Observation
+
+The initial visual example showed a USD 21.00 sale, a displayed USD 1.36 transaction fee, USD 10.44 total cost, and USD 10.56 profit.
+
+The displayed cost components added up to USD 10.43 rather than USD 10.44. The likely cause was calculating totals with an unrounded USD 1.365 fee while displaying the fee differently.
+
+### Decision
+
+The project now defines half-up rounding for each individual fee before totals are calculated. The same rounded fee appears in the breakdown and participates in the total.
+
+### Learning
+
+An image can communicate layout and hierarchy but cannot safely define financial behaviour. Exact formulas, fee bases, and rounding need a separate authoritative document and approved examples.
+
+## 2. Similar shipping labels can describe different money flows
+
+### Observation
+
+The original three-input concept included only one shipping value. Etsy percentage fees apply to shipping charged to the buyer, while seller fulfilment shipping is an expense. Treating them as one value would produce incorrect results whenever the buyer pays shipping separately.
+
+### Decision
+
+The UI now uses two independent values:
+
+- Shipping charged to buyer
+- Seller shipping cost
+
+Buyer shipping defaults to `0.00`, which represents free shipping for the buyer. Seller shipping may still be greater than zero.
+
+### Learning
+
+Domain language must identify the direction of money, not merely use a generic label such as "shipping."
+
+## 3. Approval must be traced to the exact proposed rule
+
+### Observation
+
+After the human owner approved profit, break-even, and loss result states, Codex incorrectly summarized a different, unreviewed initial-state rule as approved.
+
+### Correction
+
+Codex identified the mismatch before acceptance criteria were finalized, withdrew the unapproved rule, and returned the initial-state behaviour to human review.
+
+### Learning
+
+A short confirmation such as "yes" applies to the specific preceding proposal. An agent must not attach that approval to a different rule. Decision summaries need to restate exactly what was approved.
+
+## 4. Preventing stale data should not destroy useful context
+
+### Initial proposal
+
+Codex proposed clearing the entire calculation result as soon as any input changed.
+
+### Human review
+
+The human owner pointed out that a single accidental input change would make the entire result disappear.
+
+### Correction
+
+The approved behaviour retains the previous calculation, labels it as outdated, and changes the action to `Recalculate`. Invalid revised inputs cannot replace the earlier valid result.
+
+### Learning
+
+Data freshness and preservation are separate concerns. The interface can warn that a result is stale without removing information the user may still need.
+
+## Entry template
+
+Use this structure for future entries:
+
+```text
+## Title
+
+### Context or initial implementation
+What happened and which story or AC was involved?
+
+### Review finding
+What did automated or human review identify?
+
+### Correction
+Which requirement, test, or implementation changed?
+
+### Evidence
+Which files, tests, or results demonstrate the correction?
+
+### Learning
+What reusable engineering lesson came from it?
+```
