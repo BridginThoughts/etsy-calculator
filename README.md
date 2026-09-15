@@ -1,6 +1,6 @@
 # Etsy Price Calculator
 
-> Status: requirements and architecture baseline human-approved on 2026-09-15; application implementation has not started.
+> Status: Foundation Slice F-00 implemented; calculator feature implementation has not started.
 
 The Etsy Price Calculator is a deliberately small React portfolio project. Its first release estimates the profit or loss from one hypothetical Etsy sale for a US seller using USD.
 
@@ -63,7 +63,20 @@ No feature should enter implementation without approved acceptance criteria and,
 
 The approved foundation is React with Vite and JavaScript, managed with npm. The UI uses Material UI with an application theme plus SCSS Modules for page layout and responsive styling. Tests use Vitest, React Testing Library, `user-event`, `jest-dom`, and jsdom. Tailwind is excluded.
 
-Exact compatible dependency versions will be recorded by `package.json` and `package-lock.json` when the separately reviewed scaffold task is authorized.
+Exact compatible dependency versions are recorded in `package.json` and `package-lock.json` as part of Foundation Slice F-00.
+
+## Development
+
+Node.js 24.15 or newer within the Node 24 release line, or Node.js 26 or newer, and npm are required.
+
+```text
+npm install
+npm run dev
+npm run lint
+npm run test
+npm run test:watch
+npm run build
+```
 
 ## Disclaimer
 
