@@ -47,17 +47,17 @@ No feature should enter implementation without approved acceptance criteria and,
 
 ## Documentation
 
-| Document | Purpose |
-| --- | --- |
-| [`AGENTS.md`](AGENTS.md) | Repository-level instructions enforced for Codex work |
-| [`docs/product-requirements.md`](docs/product-requirements.md) | Product goal, user stories, scope, and constraints |
-| [`docs/acceptance-criteria.md`](docs/acceptance-criteria.md) | Testable behaviour for the approved MVP |
-| [`docs/calculation-rules.md`](docs/calculation-rules.md) | Authoritative monetary definitions, formulas, rounding, and examples |
-| [`docs/architecture.md`](docs/architecture.md) | Approved technology choices and responsibility boundaries |
-| [`docs/ui-reference.md`](docs/ui-reference.md) | UI hierarchy, states, responsiveness, and reference precedence |
-| [`docs/ai-workflow.md`](docs/ai-workflow.md) | Feature workflow, traceability, prompting, and evidence collection |
-| [`docs/agent-guardrails.md`](docs/agent-guardrails.md) | Explanation and rationale for the AI guardrails |
-| [`docs/lessons-learned.md`](docs/lessons-learned.md) | Genuine assumptions, mistakes, reviews, and corrections |
+| Document                                                       | Purpose                                                              |
+| -------------------------------------------------------------- | -------------------------------------------------------------------- |
+| [`AGENTS.md`](AGENTS.md)                                       | Repository-level instructions enforced for Codex work                |
+| [`docs/product-requirements.md`](docs/product-requirements.md) | Product goal, user stories, scope, and constraints                   |
+| [`docs/acceptance-criteria.md`](docs/acceptance-criteria.md)   | Testable behaviour for the approved MVP                              |
+| [`docs/calculation-rules.md`](docs/calculation-rules.md)       | Authoritative monetary definitions, formulas, rounding, and examples |
+| [`docs/architecture.md`](docs/architecture.md)                 | Approved technology choices and responsibility boundaries            |
+| [`docs/ui-reference.md`](docs/ui-reference.md)                 | UI hierarchy, states, responsiveness, and reference precedence       |
+| [`docs/ai-workflow.md`](docs/ai-workflow.md)                   | Feature workflow, traceability, prompting, and evidence collection   |
+| [`docs/agent-guardrails.md`](docs/agent-guardrails.md)         | Explanation and rationale for the AI guardrails                      |
+| [`docs/lessons-learned.md`](docs/lessons-learned.md)           | Genuine assumptions, mistakes, reviews, and corrections              |
 
 ## Technical direction
 
@@ -74,9 +74,12 @@ npm install
 npm run dev
 npm run lint
 npm run test
+npm run test:coverage
 npm run test:watch
 npm run build
 ```
+
+`npm run test:coverage` generates text and HTML coverage reports for the production files in `src/domain/calculation`. Generated reports are written to `coverage/`, which is not committed to the repository.
 
 ## Disclaimer
 
