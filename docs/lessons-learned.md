@@ -95,6 +95,38 @@ Lint, tests, production build, and dependency validation passed after the correc
 
 Agent handoffs should report compatibility limitations even when the implementation follows an approved instruction. Requirements themselves may require correction during human review.
 
+## Passing tests did not fully demonstrate the approved calculation contract
+
+### Context or initial implementation
+
+Codex implemented the US-02 calculation domain and reported passing tests for invalid programmer inputs, fee rounding, and the use of individually rounded fees in subsequent calculations.
+
+### Review finding
+
+Human review found that the production calculation was correct, but two parts of the planned test coverage were not directly demonstrated:
+
+- Unsafe integer input was handled by the implementation but was not explicitly tested.
+- Fee-boundary tests verified the rounded fee values but did not prove that individually rounded fees were used when calculating total cost and profit.
+
+The passing test suite therefore covered less than the implementation handoff suggested.
+
+### Correction
+
+A test-only correction added:
+
+- An unsafe-integer case using `Number.MAX_SAFE_INTEGER + 1`, expected to throw `TypeError`.
+- A 24-cent sale case that distinguishes individual fee rounding from rounding combined unrounded fees and verifies the resulting total cost and profit.
+
+No production code or business rules changed.
+
+### Evidence
+
+The additional assertions are contained in `src/domain/calculation/tests/calculateEtsySale.test.js`. The focused domain tests, complete test suite, lint check, and production build passed after the correction. After the missing assertions were added, npm run test:coverage reported 95% statement and line coverage, 91.3% branch coverage, and 100% function coverage for the calculation domain.
+
+### Learning
+
+A passing test suite does not by itself prove that all promised scenarios are covered. Human review should compare the implemented tests against the approved test plan and acceptance criteria, including whether assertions demonstrate downstream effects rather than only intermediate values.
+
 ## Entry template
 
 Use this structure for future entries:
