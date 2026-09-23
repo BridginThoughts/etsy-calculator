@@ -127,6 +127,38 @@ The additional assertions are contained in `src/domain/calculation/tests/calcula
 
 A passing test suite does not by itself prove that all promised scenarios are covered. Human review should compare the implemented tests against the approved test plan and acceptance criteria, including whether assertions demonstrate downstream effects rather than only intermediate values.
 
+## Human visual review caught CSS integration defects
+
+### Context or initial implementation
+
+The US-01 initial-state UI passed its React Testing Library tests, linting, coverage run, and production build. The implementation included theme-controlled button styling, a custom keyboard-focus indicator, and spacing between the form heading and fields.
+
+### Review finding
+
+Human code and visual review identified issues that the automated checks did not detect:
+
+- The original focus outline had insufficient contrast against the dark form background.
+- The `Sale details` heading collided with the first field label because its margin could lose to Material UI’s generated Typography styles.
+- The `Calculate profit` button rendered with the primary colour instead of the approved action colour because the `containedPrimary` override was not applied by Material UI 9.
+
+### Correction
+
+The focus outline was changed to a high-contrast white outline. Heading separation was moved to the plain SCSS layout wrapper, avoiding reliance on competing Material UI Typography styles. The obsolete compound button override was replaced with a contained-primary theme variant.
+
+Desktop and mobile screenshots then confirmed the corrected spacing, button colour, responsive layout, and absence of visible horizontal overflow.
+
+### Evidence
+
+- `src/theme.js`
+- `src/components/SaleDetailsForm/SaleDetailsForm.module.scss`
+- React test suite: 31 tests passed
+- Lint, coverage, and production build passed
+- Human desktop and mobile visual review passed
+
+### Learning
+
+Passing component tests does not prove that generated styles, theme overrides, focus indicators, or responsive spacing render correctly in a browser. Material UI integration requires inspection of the computed result, and human visual review remains part of the acceptance process.
+
 ## Entry template
 
 Use this structure for future entries:

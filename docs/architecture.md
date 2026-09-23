@@ -5,7 +5,7 @@
 - Version: 0.1
 - Status: human-approved baseline
 - Approved: 2026-09-15
-- Implementation status: not started
+- Implementation status: in progress; F-00, the US-02 calculation domain, and the US-01 initial-state UI slice are implemented. Calculation UI integration and complete US-01 acceptance remain pending.
 
 ## Selected foundation
 
@@ -55,7 +55,7 @@ Tailwind CSS is excluded. No end-to-end testing framework is required for the MV
 
 ## Dependency control
 
-The selected foundation is approved, but individual packages must still be limited to what the scaffold and accepted feature slices require. Any additional production dependency requires an explanation and human approval. Exact compatible versions will be captured in `package.json` and `package-lock.json` during scaffolding.
+The selected foundation is approved, but individual packages must still be limited to what the scaffold and accepted feature slices require. Any additional production dependency requires an explanation and human approval. Exact compatible versions are captured in `package.json` and `package-lock.json`.
 
 ## Change control
 

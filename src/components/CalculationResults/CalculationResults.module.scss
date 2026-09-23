@@ -1,0 +1,30 @@
+.results {
+  min-width: 0;
+  padding: 48px;
+  background: var(--calculator-results-background);
+}
+
+.heading {
+  margin-bottom: 28px;
+}
+
+.empty {
+  display: grid;
+  min-height: 270px;
+  place-items: center;
+  text-align: center;
+}
+
+.message {
+  max-width: 28ch;
+}
+
+@media (max-width: 767px) {
+  .results {
+    padding: 28px 20px;
+  }
+
+  .empty {
+    min-height: 180px;
+  }
+}
