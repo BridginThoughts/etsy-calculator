@@ -13,7 +13,7 @@ Codex is the primary implementation agent. The human owner retains authority ove
 
 ## Current status
 
-The requirements and architecture baseline was human-approved on 2026-09-15. Application implementation has not started. Work may proceed only through explicitly requested, bounded slices; baseline approval is not permission to implement unrelated or future features.
+The requirements and architecture baseline was human-approved on 2026-09-15. Implementation is in progress: F-00, the US-02 calculation domain, and the US-01 initial-state UI slice are implemented. Calculation UI integration and complete US-01 acceptance remain pending. Work may proceed only through explicitly requested, bounded slices; baseline approval is not permission to implement unrelated or future features.
 
 ## Source-of-truth precedence
 
