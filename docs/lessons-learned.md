@@ -159,6 +159,43 @@ Desktop and mobile screenshots then confirmed the corrected spacing, button colo
 
 Passing component tests does not prove that generated styles, theme overrides, focus indicators, or responsive spacing render correctly in a browser. Material UI integration requires inspection of the computed result, and human visual review remains part of the acceptance process.
 
+## Layered review caught defects despite high automated coverage
+
+### Context or initial implementation
+
+The partial US-05 parsing and validation slice initially passed its domain tests, React Testing Library tests, linting, coverage run, and production build. Domain coverage exceeded 96%, and the implementation included exact string-to-cents parsing, real-time validation, accessible error associations, and first-invalid-field focus.
+
+### Review finding
+
+Human code and browser review identified issues that the automated results had not exposed:
+
+- The parser’s `$` regex anchor could match before a final line terminator, allowing the grammar check to consume only part of the input.
+- Invalid-submit focus occurred immediately after the touched-state update, before React had committed the error text and updated ARIA associations.
+- The intended Material UI helper-error colour was present in the theme but lost to MUI’s more-specific `.MuiFormHelperText-root.Mui-error` rule.
+- Browser review also found that the original error colour, label size, message weight, and field spacing did not provide sufficient readability.
+
+### Correction
+
+The parser now requires an actual end-of-input match and includes regression coverage for trailing line terminators and related grammar cases. Invalid-submit focus now runs after the error DOM commits and supports repeated submissions.
+
+The Material UI override now targets the actual helper error-state class. Error styling uses surface-specific colours, a pale-red invalid-field background, a stronger label and border, larger and heavier labels and messages, and increased field-group spacing.
+
+### Evidence
+
+- `src/domain/validation/saleInputValidation.js`
+- `src/domain/validation/tests/saleInputValidation.test.js`
+- `src/App.jsx`
+- `src/App.test.jsx`
+- `src/theme.js`
+- `src/components/SaleDetailsForm/SaleDetailsForm.module.scss`
+- Full suite: 93 tests passed
+- Domain coverage: 97.72% statements and lines, 96.66% branches, and 100% functions
+- Human code review and real-browser visual inspection
+
+### Learning
+
+Coverage measures which code executed, not whether every important input, lifecycle sequence, CSS cascade interaction, or usability concern was considered. Parser correctness, accessible focus timing, and state-dependent Material UI styling require layered validation through automated tests, human code review, computed-style inspection, and browser review.
+
 ## Entry template
 
 Use this structure for future entries:

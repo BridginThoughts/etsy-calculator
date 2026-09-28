@@ -108,7 +108,7 @@ describe('App', () => {
     expect(submitButton).toHaveFocus()
   })
 
-  it('keeps the initial results visible after temporary submission', async () => {
+  it('validates an interacted-with field while the user types', async () => {
     const user = userEvent.setup()
     renderApp()
 
@@ -116,18 +116,181 @@ describe('App', () => {
       name: 'Item selling price (USD)',
     })
 
-    await user.type(itemPrice, '21.00')
-    await user.click(
-      screen.getByRole('button', { name: 'Calculate profit' }),
+    await user.type(itemPrice, 'not-a-number')
+
+    expect(itemPrice).toHaveAttribute('aria-invalid', 'true')
+    expect(itemPrice).toHaveAccessibleDescription(
+      'Enter a valid monetary amount.',
     )
 
-    expect(itemPrice).toHaveValue('21.00')
+    await user.clear(itemPrice)
+    await user.type(itemPrice, '1.00')
+
+    expect(itemPrice).not.toHaveAttribute('aria-invalid', 'true')
+    expect(
+      screen.queryByText('Enter a valid monetary amount.'),
+    ).not.toBeInTheDocument()
+  })
+
+  it('validates every field and focuses the first invalid input on submit', async () => {
+    const user = userEvent.setup()
+    renderApp()
+
+    const itemPrice = screen.getByRole('textbox', {
+      name: 'Item selling price (USD)',
+    })
+    const submitButton = screen.getByRole('button', {
+      name: 'Calculate profit',
+    })
+    let descriptionWhenFocused
+
+    itemPrice.addEventListener('focus', () => {
+      const descriptionId = itemPrice.getAttribute('aria-describedby')
+      descriptionWhenFocused = descriptionId
+        ? document.getElementById(descriptionId)?.textContent
+        : undefined
+    })
+
+    await user.click(submitButton)
+
+    expect(screen.getAllByText('This field is required.')).toHaveLength(3)
+    expect(itemPrice).toHaveFocus()
+    expect(itemPrice).toHaveAccessibleDescription('This field is required.')
+    expect(itemPrice).toHaveAttribute('aria-invalid', 'true')
+    expect(descriptionWhenFocused).toBe('This field is required.')
+    expect(submitButton).toBeEnabled()
     expect(
       screen.getByText(
         'Enter your sale details and select Calculate profit.',
       ),
     ).toBeInTheDocument()
-    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+
+  it('refocuses the first invalid field on repeated invalid submissions', async () => {
+    const user = userEvent.setup()
+    renderApp()
+
+    const itemPrice = screen.getByRole('textbox', {
+      name: 'Item selling price (USD)',
+    })
+    const buyerShipping = screen.getByRole('textbox', {
+      name: 'Shipping charged to buyer (USD)',
+    })
+    const submitButton = screen.getByRole('button', {
+      name: 'Calculate profit',
+    })
+
+    await user.click(submitButton)
+    expect(itemPrice).toHaveFocus()
+
+    await user.click(buyerShipping)
+    expect(buyerShipping).toHaveFocus()
+
+    await user.click(submitButton)
+    expect(itemPrice).toHaveFocus()
+    expect(itemPrice).toHaveAccessibleDescription('This field is required.')
+  })
+
+  it('focuses the first invalid field in form order', async () => {
+    const user = userEvent.setup()
+    renderApp()
+
+    const itemPrice = screen.getByRole('textbox', {
+      name: 'Item selling price (USD)',
+    })
+    const buyerShipping = screen.getByRole('textbox', {
+      name: 'Shipping charged to buyer (USD)',
+    })
+    const productCost = screen.getByRole('textbox', {
+      name: 'Product cost (USD)',
+    })
+    const sellerShippingCost = screen.getByRole('textbox', {
+      name: 'Seller shipping cost (USD)',
+    })
+
+    await user.type(itemPrice, '1.00')
+    await user.clear(buyerShipping)
+    await user.type(productCost, '0.00')
+    await user.type(sellerShippingCost, '0.00')
+    await user.click(
+      screen.getByRole('button', { name: 'Calculate profit' }),
+    )
+
+    expect(buyerShipping).toHaveFocus()
+    expect(buyerShipping).toHaveAccessibleDescription(
+      'This field is required.',
+    )
+  })
+
+  it('shows the readable maximum error message', async () => {
+    const user = userEvent.setup()
+    renderApp()
+
+    const itemPrice = screen.getByRole('textbox', {
+      name: 'Item selling price (USD)',
+    })
+
+    await user.type(itemPrice, '1000000.00')
+
+    expect(itemPrice).toHaveAccessibleDescription(
+      'Enter an amount no greater than 999,999.99.',
+    )
+  })
+
+  it('restores the buyer-shipping helper after correcting its error', async () => {
+    const user = userEvent.setup()
+    renderApp()
+
+    const buyerShipping = screen.getByRole('textbox', {
+      name: 'Shipping charged to buyer (USD)',
+    })
+
+    await user.clear(buyerShipping)
+
+    expect(buyerShipping).toHaveAttribute('aria-invalid', 'true')
+    expect(buyerShipping).toHaveAccessibleDescription(
+      'This field is required.',
+    )
+
+    await user.type(buyerShipping, '0')
+
+    expect(buyerShipping).not.toHaveAttribute('aria-invalid', 'true')
+    expect(buyerShipping).toHaveAccessibleDescription(
+      'Enter 0 for free shipping.',
+    )
+    expect(screen.queryByText('This field is required.')).not.toBeInTheDocument()
+  })
+
+  it('preserves raw valid strings and leaves calculation deferred', async () => {
+    const user = userEvent.setup()
+    renderApp()
+
+    const itemPrice = screen.getByRole('textbox', {
+      name: 'Item selling price (USD)',
+    })
+    const productCost = screen.getByRole('textbox', {
+      name: 'Product cost (USD)',
+    })
+    const sellerShippingCost = screen.getByRole('textbox', {
+      name: 'Seller shipping cost (USD)',
+    })
+    const submitButton = screen.getByRole('button', {
+      name: 'Calculate profit',
+    })
+
+    await user.type(itemPrice, '0000.01')
+    await user.type(productCost, '0.00')
+    await user.type(sellerShippingCost, '0.00')
+    await user.click(submitButton)
+
+    expect(itemPrice).toHaveValue('0000.01')
+    expect(submitButton).toHaveFocus()
+    expect(screen.queryByText('This field is required.')).not.toBeInTheDocument()
+    expect(
+      screen.getByText(
+        'Enter your sale details and select Calculate profit.',
+      ),
+    ).toBeInTheDocument()
   })
 })
 

@@ -1,10 +1,16 @@
 import { createTheme } from '@mui/material/styles'
+import { formHelperTextClasses } from '@mui/material/FormHelperText'
+import { inputLabelClasses } from '@mui/material/InputLabel'
+import { outlinedInputClasses } from '@mui/material/OutlinedInput'
 
 const colors = {
   action: '#b9ff5c',
   actionHover: '#a6eb4d',
   actionText: '#16200d',
   border: '#d8d8ce',
+  errorField: '#9f1d1d',
+  errorOnDark: '#ff7c7c',
+  errorSurface: '#ffd6d6',
   focus: '#4b721f',
   form: '#273018',
   formHelper: '#dce4cd',
@@ -101,6 +107,22 @@ const theme = createTheme({
           minHeight: 48,
           backgroundColor: colors.input,
           color: colors.inputText,
+          [`&.${outlinedInputClasses.error}`]: {
+            backgroundColor: colors.errorSurface,
+            [`& .${outlinedInputClasses.notchedOutline}`]: {
+              borderColor: colors.errorField,
+              borderWidth: 2,
+            },
+            [`&:hover .${outlinedInputClasses.notchedOutline}`]: {
+              borderColor: colors.errorField,
+              borderWidth: 2,
+            },
+            [`&.${outlinedInputClasses.focused} .${outlinedInputClasses.notchedOutline}`]:
+              {
+                borderColor: colors.errorField,
+                borderWidth: 2,
+              },
+          },
         },
         input: {
           fontSize: '1rem',
@@ -113,6 +135,17 @@ const theme = createTheme({
           padding: '0 4px',
           backgroundColor: colors.input,
           color: colors.inputText,
+          fontSize: '1.1667rem',
+          fontWeight: 600,
+          lineHeight: 1.2,
+          [`&.${inputLabelClasses.error}`]: {
+            backgroundColor: colors.errorSurface,
+            color: colors.errorField,
+          },
+          [`&.${inputLabelClasses.error}.${inputLabelClasses.focused}`]: {
+            backgroundColor: colors.errorSurface,
+            color: colors.errorField,
+          },
         },
       },
     },
@@ -122,6 +155,13 @@ const theme = createTheme({
           marginRight: 0,
           marginLeft: 0,
           color: colors.formHelper,
+          fontSize: '0.875rem',
+          fontWeight: 500,
+          lineHeight: 1.5,
+          [`&.${formHelperTextClasses.error}`]: {
+            color: colors.errorOnDark,
+            fontWeight: 600,
+          },
         },
       },
     },

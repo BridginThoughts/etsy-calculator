@@ -6,8 +6,8 @@ export default defineConfig({
   test: {
     coverage: {
       provider: 'v8',
-      include: ['src/domain/calculation/**/*.js'],
-      exclude: ['src/domain/calculation/tests/**'],
+      include: ['src/domain/**/*.js'],
+      exclude: ['src/domain/**/tests/**'],
       reporter: ['text', 'html'],
     },
     environment: 'jsdom',
