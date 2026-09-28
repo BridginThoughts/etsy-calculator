@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Typography } from '@mui/material'
 
 import CalculationResults from './components/CalculationResults/CalculationResults.jsx'
 import SaleDetailsForm from './components/SaleDetailsForm/SaleDetailsForm.jsx'
+import { validateSaleInputs } from './domain/validation/saleInputValidation.js'
 import styles from './App.module.scss'
 
 const INITIAL_INPUTS = {
@@ -12,8 +13,62 @@ const INITIAL_INPUTS = {
   sellerShippingCost: '',
 }
 
+const INITIAL_TOUCHED = {
+  itemPrice: false,
+  buyerShipping: false,
+  productCost: false,
+  sellerShippingCost: false,
+}
+
+const ALL_FIELDS_TOUCHED = {
+  itemPrice: true,
+  buyerShipping: true,
+  productCost: true,
+  sellerShippingCost: true,
+}
+
 export default function App() {
   const [inputs, setInputs] = useState(INITIAL_INPUTS)
+  const [touched, setTouched] = useState(INITIAL_TOUCHED)
+  const [focusRequest, setFocusRequest] = useState(null)
+  const itemPriceRef = useRef(null)
+  const buyerShippingRef = useRef(null)
+  const productCostRef = useRef(null)
+  const sellerShippingCostRef = useRef(null)
+  const validation = validateSaleInputs(inputs)
+  const inputRefs = {
+    itemPrice: itemPriceRef,
+    buyerShipping: buyerShippingRef,
+    productCost: productCostRef,
+    sellerShippingCost: sellerShippingCostRef,
+  }
+  const visibleErrors = {
+    itemPrice: touched.itemPrice ? validation.errors.itemPrice : undefined,
+    buyerShipping: touched.buyerShipping
+      ? validation.errors.buyerShipping
+      : undefined,
+    productCost: touched.productCost
+      ? validation.errors.productCost
+      : undefined,
+    sellerShippingCost: touched.sellerShippingCost
+      ? validation.errors.sellerShippingCost
+      : undefined,
+  }
+
+  useEffect(() => {
+    if (focusRequest === null) {
+      return
+    }
+
+    const refsByField = {
+      itemPrice: itemPriceRef,
+      buyerShipping: buyerShippingRef,
+      productCost: productCostRef,
+      sellerShippingCost: sellerShippingCostRef,
+    }
+
+    refsByField[focusRequest.fieldName].current?.focus()
+  }, [focusRequest])
 
   function handleInputChange(event) {
     const { name, value } = event.target
@@ -22,10 +77,22 @@ export default function App() {
       ...currentInputs,
       [name]: value,
     }))
+    setTouched((currentTouched) => ({
+      ...currentTouched,
+      [name]: true,
+    }))
   }
 
   function handleSubmit(event) {
     event.preventDefault()
+    setTouched(ALL_FIELDS_TOUCHED)
+
+    if (!validation.valid) {
+      setFocusRequest((currentRequest) => ({
+        fieldName: validation.firstInvalidField,
+        sequence: (currentRequest?.sequence ?? 0) + 1,
+      }))
+    }
   }
 
   return (
@@ -42,6 +109,8 @@ export default function App() {
 
         <div className={styles.calculator}>
           <SaleDetailsForm
+            errors={visibleErrors}
+            inputRefs={inputRefs}
             inputs={inputs}
             onInputChange={handleInputChange}
             onSubmit={handleSubmit}

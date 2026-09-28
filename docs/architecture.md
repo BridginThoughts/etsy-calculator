@@ -5,7 +5,7 @@
 - Version: 0.1
 - Status: human-approved baseline
 - Approved: 2026-09-15
-- Implementation status: in progress; F-00, the US-02 calculation domain, and the US-01 initial-state UI slice are implemented. Calculation UI integration and complete US-01 acceptance remain pending.
+- Implementation status: in progress; F-00, the US-02 calculation domain, the US-01 initial-state UI slice, and the partial US-05 parsing and validation slice are implemented. Successful calculation through the UI, calculation UI integration, and complete US-01 and US-05 acceptance remain pending.
 
 ## Selected foundation
 

@@ -13,7 +13,7 @@ Codex is the primary implementation agent. The human owner retains authority ove
 
 ## Current status
 
-The requirements and architecture baseline was human-approved on 2026-09-15. Implementation is in progress: F-00, the US-02 calculation domain, and the US-01 initial-state UI slice are implemented. Calculation UI integration and complete US-01 acceptance remain pending. Work may proceed only through explicitly requested, bounded slices; baseline approval is not permission to implement unrelated or future features.
+The requirements and architecture baseline was human-approved on 2026-09-15. Implementation is in progress: F-00, the US-02 calculation domain, the US-01 initial-state UI slice, and the partial US-05 parsing and validation slice are implemented. Successful calculation through the UI, calculation UI integration, and complete US-01 and US-05 acceptance remain pending. Work may proceed only through explicitly requested, bounded slices; baseline approval is not permission to implement unrelated or future features.
 
 ## Source-of-truth precedence
 
@@ -61,6 +61,7 @@ Do not expand the task merely because an adjacent improvement seems useful.
 - Do not scatter `sx` styling through components or use deep `.Mui-*` Sass overrides without explicit approval.
 - Do not mix additional styling strategies into the repository without approval.
 - Preserve semantic HTML, visible labels, native keyboard interaction, programmatic error associations, and accessible result announcements.
+- When validation changes accessible state and moves focus, ensure error content and ARIA associations commit before focus moves. Test repeated invalid submissions.
 - Never weaken tests to make an implementation pass.
 - Never modify an acceptance criterion to match the code. Requirements changes require human review first.
 
@@ -70,11 +71,13 @@ Do not expand the task merely because an adjacent improvement seems useful.
 - Include approved worked examples as regression tests.
 - Test half-up rounding at fractional-cent boundaries.
 - Test validation boundaries, including zero, `0.01`, `999999.99`, values above the maximum, negatives, blanks, non-numeric text, and more than two decimal places.
+- Treat parsers as full-string contracts. Test leading and trailing whitespace, line terminators, malformed boundaries, and values around approved limits.
 - Use React Testing Library for user-visible component behaviour.
 - Use Vitest as the test runner with `user-event`, `jest-dom`, and jsdom for component tests.
 - Prefer queries based on roles, accessible names, labels, and visible messages.
 - Test initial, calculated, stale, validation, profit, break-even, and loss states.
 - Test responsive behaviour at the appropriate level without asserting fragile styling details.
+- For Material UI theme or state-style changes, inspect the rendered browser state and computed styles. A theme declaration or generated CSS rule is not proof that it wins the cascade.
 - Run the smallest relevant test set during iteration and the full available suite before handoff.
 
 If a requested test cannot be run, report exactly what was not verified and why.
