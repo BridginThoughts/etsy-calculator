@@ -13,7 +13,7 @@ Codex is the primary implementation agent. The human owner retains authority ove
 
 ## Current status
 
-The requirements and architecture baseline was human-approved on 2026-09-15. Implementation is in progress: F-00, the US-02 calculation domain, the US-01 initial-state UI slice, and the partial US-05 parsing and validation slice are implemented. Successful calculation through the UI, calculation UI integration, and complete US-01 and US-05 acceptance remain pending. Work may proceed only through explicitly requested, bounded slices; baseline approval is not permission to implement unrelated or future features.
+The requirements and architecture baseline was human-approved on 2026-09-15. F-00 and the MVP behavior for US-01 through US-06 are implemented, and automated verification passes. Human visual inspection was completed in Firefox at desktop and 320px widths, and the inspected browser console was clear. Real screen-reader testing, physical mobile decimal-keyboard testing, and testing in additional browsers remain unverified. Git working-set and merge-readiness checks remain pending because Git is unavailable in the current PowerShell environment. Work may proceed only through explicitly requested, bounded slices; baseline approval is not permission to implement unrelated or future features.
 
 ## Source-of-truth precedence
 

@@ -34,6 +34,7 @@ export default function SaleDetailsForm({
   inputs,
   onInputChange,
   onSubmit,
+  submitLabel,
 }) {
   return (
     <form
@@ -122,7 +123,7 @@ export default function SaleDetailsForm({
           type="submit"
           variant="contained"
         >
-          Calculate profit
+          {submitLabel}
         </Button>
       </div>
     </form>

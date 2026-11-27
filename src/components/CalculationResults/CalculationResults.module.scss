@@ -4,8 +4,14 @@
   background: var(--calculator-results-background);
 }
 
-.heading {
-  margin-bottom: 28px;
+.dynamic {
+  min-height: 270px;
+  margin-top: 28px;
+}
+
+.calculated {
+  display: grid;
+  gap: 20px;
 }
 
 .empty {
@@ -19,6 +25,81 @@
   max-width: 28ch;
 }
 
+.calculated .outdated {
+  color: var(--calculator-outdated-text);
+  font-weight: 600;
+}
+
+.breakdown {
+  margin: 0;
+}
+
+.outdatedBreakdown {
+  padding: 10px 12px 12px 16px;
+  margin-inline: -12px;
+  border-left: 3px solid var(--calculator-outdated-text);
+  border-radius: 0 4px 4px 0;
+  background: var(--calculator-outdated-surface);
+}
+
+.outdatedBreakdown .row {
+  opacity: 0.65;
+}
+
+.row {
+  display: grid;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--calculator-border);
+  column-gap: 20px;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.row:first-child {
+  padding-top: 0;
+}
+
+.row dt.term,
+.row dd.amount {
+  margin: 0;
+}
+
+.row dt.term {
+  font-weight: 500;
+}
+
+.row dd.amount {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.outcome {
+  padding-top: 20px;
+  border-bottom: 0;
+}
+
+.outcome dt.term {
+  font-size: 1.075rem;
+  font-weight: 600;
+}
+
+.outcome dd.amount {
+  font-size: 1.075rem;
+  font-weight: 700;
+}
+
+.loss {
+  padding: 16px 12px;
+  border-radius: 4px;
+  background: var(--calculator-loss-surface);
+  box-shadow: inset 3px 0 0 var(--calculator-loss-accent);
+}
+
+.disclaimer {
+  padding-top: 20px;
+  margin-top: 24px;
+  border-top: 1px solid var(--calculator-border);
+}
+
 @media (max-width: 767px) {
   .results {
     padding: 28px 20px;
@@ -26,5 +107,13 @@
 
   .empty {
     min-height: 180px;
+  }
+
+  .dynamic {
+    min-height: 180px;
+  }
+
+  .row {
+    column-gap: 16px;
   }
 }
