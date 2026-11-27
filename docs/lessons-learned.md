@@ -2,7 +2,7 @@
 
 ## Document status
 
-This is a living record. It currently covers the requirements and UI-definition phase; implementation has not started.
+This is a living record covering requirements, implementation, review, and correction work.
 
 Entries should document genuine decisions, mistakes, reviews, and corrections. They should not be invented for portfolio effect.
 
@@ -195,6 +195,57 @@ The Material UI override now targets the actual helper error-state class. Error 
 ### Learning
 
 Coverage measures which code executed, not whether every important input, lifecycle sequence, CSS cascade interaction, or usability concern was considered. Parser correctness, accessible focus timing, and state-dependent Material UI styling require layered validation through automated tests, human code review, computed-style inspection, and browser review.
+
+## Signed domain values and presentation amounts are different contracts
+
+### Context or initial implementation
+
+The result-presentation slice needed to preserve a signed calculation-domain profit while presenting profit, break-even, and loss states according to the approved UI rules.
+
+### Review finding
+
+Review feedback proposed displaying a loss with its negative sign. Codex checked that proposal against the approved calculation rules, worked Example D, and US-04 loss acceptance criterion and found that it conflicted with all three sources.
+
+### Correction
+
+The approved rules were preserved. The domain continues to return signed `profitCents`, the generic USD formatter preserves a negative sign, and the presentation classifier converts a loss to its positive magnitude for display beside the `Estimated loss` label.
+
+### Evidence
+
+- `docs/calculation-rules.md`
+- `docs/acceptance-criteria.md`
+- `src/domain/results/resultPresentation.js`
+- `src/domain/results/tests/resultPresentation.test.js`
+
+### Learning
+
+Signed domain values and classified presentation amounts serve different contracts. Review feedback must be checked against authoritative rules before it changes either contract.
+
+## Final readiness review must include documentation synchronization
+
+### Context or initial implementation
+
+The MVP behavior was implemented and automated verification passed, but several repository overview and status statements still described earlier project phases.
+
+### Review finding
+
+The closeout review found that the README still said calculator implementation had not started and described coverage as calculation-only. Product requirements referred to dependency versions as future work, the lessons record said implementation had not started, and repository status documents did not reflect the completed Firefox visual and console review.
+
+### Correction
+
+The affected documentation was synchronized without changing requirements or implementation. It now distinguishes implemented MVP behavior and passing automation from the remaining unverified screen-reader, physical mobile keyboard, additional-browser, and Git working-set checks.
+
+### Evidence
+
+- `README.md`
+- `AGENTS.md`
+- `docs/architecture.md`
+- `docs/product-requirements.md`
+- `docs/lessons-learned.md`
+
+### Learning
+
+Final readiness checklists should explicitly compare overview, status, coverage, and verification documentation with the delivered implementation. Documentation synchronization is part of release readiness, not an optional cleanup after code review.
 
 ## Entry template
 

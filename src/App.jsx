@@ -3,6 +3,7 @@ import { Typography } from '@mui/material'
 
 import CalculationResults from './components/CalculationResults/CalculationResults.jsx'
 import SaleDetailsForm from './components/SaleDetailsForm/SaleDetailsForm.jsx'
+import { calculateEtsySale } from './domain/calculation/calculateEtsySale.js'
 import { validateSaleInputs } from './domain/validation/saleInputValidation.js'
 import styles from './App.module.scss'
 
@@ -31,6 +32,7 @@ export default function App() {
   const [inputs, setInputs] = useState(INITIAL_INPUTS)
   const [touched, setTouched] = useState(INITIAL_TOUCHED)
   const [focusRequest, setFocusRequest] = useState(null)
+  const [calculationState, setCalculationState] = useState(null)
   const itemPriceRef = useRef(null)
   const buyerShippingRef = useRef(null)
   const productCostRef = useRef(null)
@@ -81,6 +83,19 @@ export default function App() {
       ...currentTouched,
       [name]: true,
     }))
+    setCalculationState((currentCalculation) => {
+      if (
+        currentCalculation === null ||
+        currentCalculation.status === 'outdated'
+      ) {
+        return currentCalculation
+      }
+
+      return {
+        ...currentCalculation,
+        status: 'outdated',
+      }
+    })
   }
 
   function handleSubmit(event) {
@@ -92,7 +107,13 @@ export default function App() {
         fieldName: validation.firstInvalidField,
         sequence: (currentRequest?.sequence ?? 0) + 1,
       }))
+      return
     }
+
+    setCalculationState({
+      status: 'current',
+      result: calculateEtsySale(validation.values),
+    })
   }
 
   return (
@@ -114,8 +135,13 @@ export default function App() {
             inputs={inputs}
             onInputChange={handleInputChange}
             onSubmit={handleSubmit}
+            submitLabel={
+              calculationState?.status === 'outdated'
+                ? 'Recalculate'
+                : 'Calculate profit'
+            }
           />
-          <CalculationResults />
+          <CalculationResults calculationState={calculationState} />
         </div>
       </div>
     </main>

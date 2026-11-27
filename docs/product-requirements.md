@@ -121,8 +121,10 @@ As an Etsy seller, I want to adjust inputs without losing the previous result so
 
 ## Disclaimer requirement
 
-The UI must explain that the result is an estimate for one US sale, excludes sales tax and optional fees, and uses a versioned fee-rule snapshot that may differ from future Etsy charges.
+After a successful calculation, the UI must display this exact disclaimer beneath the result breakdown:
+
+> Estimates are for a single US Etsy sale in USD. Sales tax and optional fees, including Offsite Ads, Etsy Ads, and currency conversion fees, are not included.
 
 ## Approved implementation baseline
 
-The product, calculation, acceptance-criteria, and architecture baseline was human-approved on 2026-09-15. The selected technical foundation is documented in [`architecture.md`](architecture.md). Exact compatible dependency versions will be recorded when the initial scaffold is created.
+The product, calculation, acceptance-criteria, and architecture baseline was human-approved on 2026-09-15. The selected technical foundation is documented in [`architecture.md`](architecture.md). Exact compatible dependency versions are captured in `package.json` and `package-lock.json`.

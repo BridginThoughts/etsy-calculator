@@ -5,7 +5,7 @@
 - Version: 0.1
 - Status: human-approved baseline
 - Approved: 2026-09-15
-- Implementation status: in progress; F-00, the US-02 calculation domain, the US-01 initial-state UI slice, and the partial US-05 parsing and validation slice are implemented. Successful calculation through the UI, calculation UI integration, and complete US-01 and US-05 acceptance remain pending.
+- Implementation status: F-00 and the MVP behavior for US-01 through US-06 are implemented, and automated verification passes. Human visual inspection was completed in Firefox at desktop and 320px widths, and the inspected browser console was clear. Real screen-reader testing, physical mobile decimal-keyboard testing, and testing in additional browsers remain unverified. Git working-set and merge-readiness checks remain pending because Git is unavailable in the current PowerShell environment.
 
 ## Selected foundation
 

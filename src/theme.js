@@ -17,7 +17,11 @@ const colors = {
   formText: '#ffffff',
   input: '#ffffff',
   inputText: '#1f2317',
+  lossAccent: '#9f1d1d',
+  lossSurface: '#fff0f0',
   muted: '#626657',
+  outdatedSurface: '#fff8e6',
+  outdatedText: '#8a5a00',
   page: '#f7f5ee',
   results: '#ffffff',
   text: '#202415',
@@ -63,6 +67,10 @@ const theme = createTheme({
           '--calculator-border': colors.border,
           '--calculator-form-background': colors.form,
           '--calculator-form-text': colors.formText,
+          '--calculator-loss-accent': colors.lossAccent,
+          '--calculator-loss-surface': colors.lossSurface,
+          '--calculator-outdated-surface': colors.outdatedSurface,
+          '--calculator-outdated-text': colors.outdatedText,
           '--calculator-page-background': colors.page,
           '--calculator-results-background': colors.results,
           '--calculator-text': colors.text,
@@ -123,6 +131,10 @@ const theme = createTheme({
                 borderWidth: 2,
               },
           },
+          [`&.${outlinedInputClasses.focused}.${outlinedInputClasses.error}`]: {
+            outline: `3px solid ${colors.formText}`,
+            outlineOffset: '3px',
+          },
         },
         input: {
           fontSize: '1rem',
@@ -133,18 +145,24 @@ const theme = createTheme({
       styleOverrides: {
         root: {
           padding: '0 4px',
-          backgroundColor: colors.input,
-          color: colors.inputText,
+          backgroundColor: colors.form,
+          color: colors.formText,
           fontSize: '1.1667rem',
           fontWeight: 600,
           lineHeight: 1.2,
-          [`&.${inputLabelClasses.error}`]: {
-            backgroundColor: colors.errorSurface,
-            color: colors.errorField,
+          [`&.${inputLabelClasses.shrink}`]: {
+            boxShadow: `-6px 0 0 ${colors.form}`,
           },
-          [`&.${inputLabelClasses.error}.${inputLabelClasses.focused}`]: {
-            backgroundColor: colors.errorSurface,
-            color: colors.errorField,
+          [`&.${inputLabelClasses.focused}`]: {
+            color: colors.formText,
+          },
+          [`&.${inputLabelClasses.error}`]: {
+            backgroundColor: colors.form,
+            color: colors.errorOnDark,
+          },
+          [`&.${inputLabelClasses.focused}.${inputLabelClasses.error}`]: {
+            backgroundColor: colors.form,
+            color: colors.errorOnDark,
           },
         },
       },

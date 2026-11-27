@@ -118,6 +118,14 @@ And results of one thousand dollars or more use thousands separators
 And negative zero is displayed as "$0.00"
 ```
 
+### Scenario: Explain estimate scope
+
+```gherkin
+Given a successful calculation is displayed
+Then the disclaimer beneath the result breakdown says "Estimates are for a single US Etsy sale in USD. Sales tax and optional fees, including Offsite Ads, Etsy Ads, and currency conversion fees, are not included."
+And the disclaimer is outside the changing calculation-results live region
+```
+
 ## US-04 — View profitability
 
 **User story:** As an Etsy seller, I want to see the estimated result after costs and fees so that I can decide whether the selling price is viable.

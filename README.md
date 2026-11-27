@@ -1,6 +1,6 @@
 # Etsy Price Calculator
 
-> Status: Foundation Slice F-00 implemented; calculator feature implementation has not started.
+> Status: MVP behavior is implemented and automated verification passes. Human visual inspection was completed in Firefox at desktop and 320px widths, and the inspected browser console was clear. Real screen-reader testing, physical mobile decimal-keyboard testing, testing in additional browsers, and final Git working-set and merge-readiness verification remain pending.
 
 The Etsy Price Calculator is a deliberately small React portfolio project. Its first release estimates the profit or loss from one hypothetical Etsy sale for a US seller using USD.
 
@@ -79,7 +79,7 @@ npm run test:watch
 npm run build
 ```
 
-`npm run test:coverage` generates text and HTML coverage reports for the production files in `src/domain/calculation`. Generated reports are written to `coverage/`, which is not committed to the repository.
+`npm run test:coverage` generates text and HTML coverage reports for production JavaScript matching `src/domain/**/*.js` and excludes nested domain test directories. Generated reports are written to `coverage/`, which is not committed to the repository.
 
 ## Disclaimer
 

@@ -56,6 +56,12 @@ After a successful calculation, rows appear in this order:
 
 The final outcome has stronger visual emphasis than the supporting rows. Its visible label identifies the state, so the meaning never depends on colour alone.
 
+The following disclaimer appears beneath the calculated result breakdown:
+
+> Estimates are for a single US Etsy sale in USD. Sales tax and optional fees, including Offsite Ads, Etsy Ads, and currency conversion fees, are not included.
+
+The disclaimer remains outside the changing live-region content so recalculations do not unnecessarily announce it again.
+
 ## Interaction states
 
 ### Initial
